@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quando o Silêncio Também é Resposta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --gold-dim: #8a6e2f;
+      --cream: #faf6ef;
+      --cream-dark: #f0e8d8;
+      --ink: #1a1510;
+      --ink-soft: #3d3020;
+      --ink-muted: #6b5a3e;
+      --border: rgba(201, 168, 76, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(201,168,76,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 90%, rgba(201,168,76,0.05) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 3rem 1.25rem 5rem;
+      font-family: 'EB Garamond', serif;
+      color: var(--ink);
+    }
+
+    .page {
+      background: var(--cream);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      max-width: 960px;
+      width: 100%;
+      padding: 4rem 3.5rem 3.5rem;
+      position: relative;
+      animation: fadeIn 1.4s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Corner ornaments */
+    .page::before,
+    .page::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-color: var(--gold-dim);
+      border-style: solid;
+      opacity: 0.45;
+    }
+    .page::before { top: 16px; left: 16px; border-width: 1px 0 0 1px; }
+    .page::after  { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; }
+
+    .inner-corners::before,
+    .inner-corners::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-style: solid;
+      opacity: 0.45;
+    }
+    .inner-corners::before { top: 16px; right: 16px; border-width: 1px 1px 0 0; }
+    .inner-corners::after  { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; }
+
+    /* Divider ornamental */
+    .ornament-top {
+      text-align: center;
+      margin-bottom: 2.25rem;
+      animation: fadeIn 1.6s ease 0.2s both;
+    }
+    .ornament-top .cross {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 18px rgba(201,168,76,0.25);
+    }
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+    .ornament-line span {
+      height: 1px;
+      width: 80px;
+      background: linear-gradient(to right, transparent, var(--gold-dim));
+    }
+    .ornament-line span:last-child {
+      background: linear-gradient(to left, transparent, var(--gold-dim));
+    }
+    .ornament-line i {
+      color: var(--gold);
+      font-style: normal;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      font-family: 'Cinzel', serif;
+    }
+
+    h1.titulo {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 3.4vw, 1.9rem);
+      font-weight: 600;
+      color: var(--gold-dim);
+      text-align: center;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+      line-height: 1.4;
+      animation: fadeIn 1.6s ease 0.3s both;
+    }
+
+    h2.saudacao {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 3vw, 1.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.6;
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      animation: fadeIn 1.6s ease 0.4s both;
+    }
+
+    .epigrafe {
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+      animation: fadeIn 1.6s ease 0.45s both;
+    }
+    .epigrafe p {
+      font-size: clamp(1.5rem, 2vw, 1.05rem);
+      line-height: 1.9;
+      color: var(--ink-muted);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .epigrafe blockquote {
+      margin-top: 1.75rem;
+      font-size: clamp(1.5rem, 2.1vw, 1.1rem);
+      color: var(--ink-soft);
+      font-style: italic;
+      line-height: 1.8;
+    }
+    .epigrafe cite {
+      display: block;
+      margin-top: 0.6rem;
+      font-style: normal;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+    }
+
+    .separator {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .separator hr {
+      flex: 1;
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+    }
+    .separator .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .oracao { animation: fadeIn 1.8s ease 0.5s both; }
+
+    .oracao p {
+      font-size: clamp(1.5rem, 2.2vw, 1.13rem);
+      line-height: 2;
+      color: var(--ink-soft);
+      margin-bottom: 1.6rem;
+      font-weight: 400;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .oracao p.opening {
+      font-size: clamp(1.5rem, 2.4vw, 1.18rem);
+      font-style: italic;
+      color: var(--ink-soft);
+      border-left: 2px solid var(--gold);
+      padding-left: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .oracao p strong { font-weight: 600; color: var(--ink); }
+    .oracao p em { font-style: italic; color: var(--gold-dim); }
+
+    .declaracao {
+      background: rgba(201,168,76,0.06);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 1.5rem 1.75rem;
+      margin: 2rem 0;
+    }
+    .declaracao p { margin-bottom: 0.9rem !important; font-style: italic; }
+    .declaracao p:last-child { margin-bottom: 0 !important; }
+
+    .amen {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.15em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+    }
+
+    .versiculo-final {
+      text-align: center;
+      margin: 2.5rem 0 0.5rem;
+      padding: 1.75rem 1.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .versiculo-final blockquote {
+      font-size: clamp(1.5rem, 2.1vw, 1.05rem);
+      font-style: italic;
+      color: var(--ink-muted);
+      line-height: 1.85;
+    }
+    .versiculo-final cite {
+      display: block;
+      margin-top: 0.75rem;
+      font-style: normal;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      animation: fadeIn 2s ease 0.6s both;
+    }
+    .sep-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .sep-footer hr {
+      width: 60px;
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dim));
+    }
+    .sep-footer hr:last-child { background: linear-gradient(to left, transparent, var(--gold-dim)); }
+    .sep-footer .loz { color: var(--gold); font-size: 0.5rem; }
+
+    footer p {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    footer a {
+      color: var(--gold-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+      border-bottom: 1px solid transparent;
+    }
+    footer a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+    @media (max-width: 540px) {
+      .page { padding: 2.75rem 1.5rem 2.5rem; }
+      .page::before, .page::after,
+      .inner-corners::before, .inner-corners::after {
+        width: 36px; height: 36px; top: 10px; left: 10px;
+      }
+      .page::after { bottom: 10px; right: 10px; left: auto; top: auto; }
+      .inner-corners::before { top: 10px; right: 10px; left: auto; }
+      .inner-corners::after { bottom: 10px; left: 10px; right: auto; top: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page inner-corners">
+
+    <div class="ornament-top">
+      <span class="cross">✦</span>
+      <div class="ornament-line">
+        <span></span>
+        <i>· · ·</i>
+        <span></span>
+      </div>
+    </div>
+
+    <h1 class="titulo">Quando o Silêncio Também é Resposta</h1>
+    <h2 class="saudacao">Uma oração escrita durante um dos períodos mais difíceis da minha caminhada.</h2>
+
+    <div class="epigrafe">
+      <p>
+        Nem todas as batalhas podem ser vistas.
+        Algumas acontecem apenas entre um coração cansado e Deus.
+      </p>
+      <p>
+        Esta oração é o reflexo de uma caminhada marcada por dúvidas, portas fechadas,
+        mudanças, lágrimas, esperança e fé. Ela não foi escrita porque tudo deu certo.
+        Ela foi escrita porque Deus continuou presente mesmo quando eu não conseguia
+        compreender o caminho.
+      </p>
+      <blockquote>
+        "Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará."
+        <cite>Salmos 37:5</cite>
+      </blockquote>
+    </div>
+
+    <div class="separator"><hr /><div class="dot"></div><hr /></div>
+
+    <div class="oracao">
+
+      <p class="opening">
+        Pai, hoje eu me aproximo de Ti sem máscaras. Sem esconder minhas lágrimas.
+        Sem esconder meus medos. Sem fingir que sou forte. Porque Tu conheces cada
+        parte da minha história antes mesmo que eu a conte.
+      </p>
+
+      <p>
+        Tu sabes das noites em que minha mente não conseguiu descansar. Tu viste cada
+        currículo enviado, cada entrevista, cada esperança criada, cada porta fechada.
+        Tu conheces o peso que tenho carregado. Tu sabes das vezes em que me perguntei
+        se ainda sou capaz, das vezes em que me questionei se ainda existe um lugar
+        preparado para mim. Mesmo quando eu não encontrava respostas, Tu permanecias comigo.
+      </p>
+
+      <div class="separator"><hr /><div class="dot"></div><hr /></div>
+
+      <p>
+        Obrigado, Senhor, por tudo o que vivi até aqui. Pela Comauto e pela BRF, onde
+        aprendi disciplina, rotina e responsabilidade. Por mais de dez anos construindo
+        processos administrativos e financeiros, culminando na oportunidade de liderar
+        uma migração de ERP e estruturar do zero uma área financeira inteira. Nada disso
+        foi desperdiçado — cada planilha, cada processo, cada decisão sob pressão foi
+        formando em mim algo que hoje eu preciso: a coragem de recomeçar.
+      </p>
+
+      <p>
+        Porque, Senhor, Tu sabes do desejo que cresceu dentro de mim de seguir para a
+        programação. Não foi um impulso passageiro. Foi algo que se firmou aos poucos,
+        nas horas de estudo depois do expediente, nos cursos concluídos, na faculdade
+        que escolhi terminar mesmo já tendo uma carreira construída em outra área.
+        <strong>Eu decidi recomeçar porque acredito que ainda há mais para eu construir.</strong>
+      </p>
+
+      <div class="declaracao">
+        <p>
+          Eu não sei ainda todos os detalhes do caminho.
+          Não sei quando a porta vai se abrir, nem por qual delas vou entrar.
+        </p>
+        <p>
+          Mas eu sei que não caminho sozinho.
+          E sei que <strong>o silêncio, quando vem de Ti, também é resposta</strong> —
+          é Tua forma de me preparar, não de me abandonar.
+        </p>
+      </div>
+
+      <div class="separator"><hr /><div class="dot"></div><hr /></div>
+
+      <p>
+        Senhor, eu Te entrego os meus medos. O medo de ter recomeçado tarde demais.
+        O medo de não ser escolhido. O medo de decepcionar quem acredita em mim.
+        O medo de olhar para trás e duvidar da própria decisão. Tira de mim o peso
+        dessas vozes, e substitui pela certeza de que <em>Tu não me trouxeste até aqui
+        para me deixar no meio do caminho.</em>
+      </p>
+
+      <p>
+        Cuida da minha família, Senhor. Que ela sinta, mesmo nos dias de incerteza,
+        que este esforço vale a pena. Que o tempo que dedico aos estudos e às
+        candidaturas não seja visto como ausência, mas como investimento em um futuro
+        melhor para todos nós. Fortalece os laços que sustentam essa travessia e dá-me
+        paciência e presença nos dias em que a ansiedade tentar tomar meu lugar.
+      </p>
+
+      <p>
+        Eu Te entrego cada currículo enviado, cada processo seletivo, cada entrevista
+        que ainda vou fazer. Guia os recrutadores a enxergarem, por trás de uma
+        trajetória diferente do comum, alguém disciplinado, responsável e disposto a
+        aprender. Que a minha história de mais de dez anos em gestão não seja lida como
+        desvio, mas como um diferencial raro entre quem está entrando na área.
+      </p>
+
+      <p>
+        <strong>Entrego o meu caminho a Ti, Senhor</strong> — como está escrito, e como
+        eu escolho crer. Não peço que me mostres o mapa inteiro. Peço apenas força para
+        dar o próximo passo, e fé para confiar que, mesmo quando eu não entendo o
+        silêncio, Tu ainda estás trabalhando por mim.
+      </p>
+
+      <p>
+        Obrigado por cada porta fechada, porque sei que me protegeram de caminhos que
+        não eram os meus. Obrigado pela saúde para estudar até tarde. Obrigado pela
+        família que segue ao meu lado. Obrigado por essa nova caminhada que, mesmo
+        incerta, eu escolho trilhar com esperança.
+      </p>
+
+    </div>
+
+    <div class="amen">Amém.</div>
+
+    <div class="versiculo-final">
+      <blockquote>
+        "Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará."
+      </blockquote>
+      <cite>Salmos 37:5</cite>
+    </div>
+
+    <div class="separator" style="margin-top: 2.5rem;"><hr /><div class="dot"></div><hr /></div>
+
+    <footer>
+      <div class="sep-footer">
+        <hr /><span class="loz">◆</span><hr />
+      </div>
+      <p>
+        Criado por
+        <a href="https://github.com/fabriciobzrr" target="_blank" rel="noopener noreferrer">Fabricio Bezerra</a>
+      </p>
+    </footer>
+
+  </main>
+</body>
+</html>
